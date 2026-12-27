@@ -14,16 +14,332 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      clients: {
+        Row: {
+          address: string | null
+          assigned_employee_id: string | null
+          business_category: string | null
+          city: string | null
+          company_name: string
+          company_size: string | null
+          contact_person: string | null
+          country: string | null
+          created_at: string
+          created_by: string | null
+          custom_fields: NonNullable<Json>
+          department_id: string | null
+          email: string | null
+          estimated_budget: number | null
+          id: string
+          industry: string | null
+          job_title: string | null
+          lead_source: string | null
+          lead_status: string
+          linkedin_url: string | null
+          notes: string | null
+          phone: string | null
+          secondary_email: string | null
+          updated_at: string
+          website: string | null
+          whatsapp: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          assigned_employee_id?: string | null
+          business_category?: string | null
+          city?: string | null
+          company_name: string
+          company_size?: string | null
+          contact_person?: string | null
+          country?: string | null
+          created_at?: string
+          created_by?: string | null
+          custom_fields?: NonNullable<Json>
+          department_id?: string | null
+          email?: string | null
+          estimated_budget?: number | null
+          id?: string
+          industry?: string | null
+          job_title?: string | null
+          lead_source?: string | null
+          lead_status?: string
+          linkedin_url?: string | null
+          notes?: string | null
+          phone?: string | null
+          secondary_email?: string | null
+          updated_at?: string
+          website?: string | null
+          whatsapp?: string | null
+        }
+        Update: {
+          address?: string | null
+          assigned_employee_id?: string | null
+          business_category?: string | null
+          city?: string | null
+          company_name?: string
+          company_size?: string | null
+          contact_person?: string | null
+          country?: string | null
+          created_at?: string
+          created_by?: string | null
+          custom_fields?: NonNullable<Json>
+          department_id?: string | null
+          email?: string | null
+          estimated_budget?: number | null
+          id?: string
+          industry?: string | null
+          job_title?: string | null
+          lead_source?: string | null
+          lead_status?: string
+          linkedin_url?: string | null
+          notes?: string | null
+          phone?: string | null
+          secondary_email?: string | null
+          updated_at?: string
+          website?: string | null
+          whatsapp?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clients_assigned_employee_id_fkey"
+            columns: ["assigned_employee_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clients_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clients_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      departments: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean
+          name: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          account_status: string
+          created_at: string
+          department_id: string | null
+          designation: string | null
+          employee_id: string | null
+          employment_type: string | null
+          full_name: string
+          id: string
+          joining_date: string | null
+          official_email: string
+          phone_number: string | null
+          profile_photo_url: string | null
+          reporting_manager_id: string | null
+          updated_at: string
+          work_arrangement: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          account_status?: string
+          created_at?: string
+          department_id?: string | null
+          designation?: string | null
+          employee_id?: string | null
+          employment_type?: string | null
+          full_name?: string
+          id: string
+          joining_date?: string | null
+          official_email: string
+          phone_number?: string | null
+          profile_photo_url?: string | null
+          reporting_manager_id?: string | null
+          updated_at?: string
+          work_arrangement?: string | null
+        }
+        Update: {
+          account_status?: string
+          created_at?: string
+          department_id?: string | null
+          designation?: string | null
+          employee_id?: string | null
+          employment_type?: string | null
+          full_name?: string
+          id?: string
+          joining_date?: string | null
+          official_email?: string
+          phone_number?: string | null
+          profile_photo_url?: string | null
+          reporting_manager_id?: string | null
+          updated_at?: string
+          work_arrangement?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profiles_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profiles_reporting_manager_id_fkey"
+            columns: ["reporting_manager_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tasks: {
+        Row: {
+          assigned_to: string | null
+          category: string | null
+          completion_percent: number
+          created_at: string
+          created_by: string | null
+          department_id: string | null
+          description: string | null
+          due_date: string | null
+          id: string
+          priority: string
+          start_date: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_to?: string | null
+          category?: string | null
+          completion_percent?: number
+          created_at?: string
+          created_by?: string | null
+          department_id?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          priority?: string
+          start_date?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          category?: string | null
+          completion_percent?: number
+          created_at?: string
+          created_by?: string | null
+          department_id?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          priority?: string
+          start_date?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tasks_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tasks_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tasks_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          granted_by: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          granted_by?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          granted_by?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      current_user_department: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "super_admin" | "manager" | "employee"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +466,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["super_admin", "manager", "employee"],
+    },
   },
 } as const

@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798341907663,
+      "tag": "0000_velora_core_workspace",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798341950247,
+      "tag": "0001_velora_permission_hardening",
+      "breakpoints": true
+    }
+  ]
 }
