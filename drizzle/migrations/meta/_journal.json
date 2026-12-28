@@ -15,6 +15,13 @@
       "when": 1798341950247,
       "tag": "0001_velora_permission_hardening",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798429546222,
+      "tag": "0002_velora_client_imports",
+      "breakpoints": true
     }
   ]
 }

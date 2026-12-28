@@ -152,6 +152,110 @@ export type Database = {
         }
         Relationships: []
       }
+      import_jobs: {
+        Row: {
+          created_at: string
+          department_id: string | null
+          duplicate_row_count: number
+          error_row_count: number
+          file_name: string
+          file_type: string
+          id: string
+          imported_row_count: number
+          original_row_count: number
+          uploaded_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          department_id?: string | null
+          duplicate_row_count?: number
+          error_row_count?: number
+          file_name: string
+          file_type: string
+          id?: string
+          imported_row_count?: number
+          original_row_count?: number
+          uploaded_by: string
+        }
+        Update: {
+          created_at?: string
+          department_id?: string | null
+          duplicate_row_count?: number
+          error_row_count?: number
+          file_name?: string
+          file_type?: string
+          id?: string
+          imported_row_count?: number
+          original_row_count?: number
+          uploaded_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "import_jobs_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "import_jobs_uploaded_by_fkey"
+            columns: ["uploaded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      import_rows: {
+        Row: {
+          client_id: string | null
+          created_at: string
+          error_message: string | null
+          id: string
+          import_job_id: string
+          outcome: string
+          raw_data: NonNullable<Json>
+          row_number: number
+        }
+        ComputedFields: never
+        Insert: {
+          client_id?: string | null
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          import_job_id: string
+          outcome: string
+          raw_data?: NonNullable<Json>
+          row_number: number
+        }
+        Update: {
+          client_id?: string | null
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          import_job_id?: string
+          outcome?: string
+          raw_data?: NonNullable<Json>
+          row_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "import_rows_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "import_rows_import_job_id_fkey"
+            columns: ["import_job_id"]
+            isOneToOne: false
+            referencedRelation: "import_jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           account_status: string
@@ -336,6 +440,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      import_client_batch: {
+        Args: { p_file_name: string; p_file_type: string; p_rows: Json }
+        Returns: Json
       }
     }
     Enums: {
